@@ -1,0 +1,349 @@
+{
+  "all_verified": true,
+  "cases": [
+    {
+      "case": "smooth_structured_n8",
+      "verified": true,
+      "updates": 25,
+      "h_max": 0.1767766952966369,
+      "raw_coefficient_max_difference": 0.0,
+      "frozen_residual": {
+        "linear_absolute": 1.1870383337612974e-13,
+        "linear_relative": 1.1870383337612974e-13,
+        "primal_free_absolute": 1.067855399561607e-13,
+        "bubble_absolute": 1.273832665085596e-14,
+        "trace_free_absolute": 5.0251204449199707e-14,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "recalculated_residual": {
+        "linear_absolute": 0.001863219854169226,
+        "linear_relative": 0.001863219854169226,
+        "primal_free_absolute": 0.0008876193824445121,
+        "bubble_absolute": 0.0006865660138302968,
+        "trace_free_absolute": 0.0014873961024328359,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "error_absolute_differences": {
+        "L2": 0.0,
+        "H1_broken": 0.0,
+        "energy_physical": 0.0
+      },
+      "recomputed_errors": null,
+      "historical_cap": true,
+      "effective_C_mu_mu_factor": 0.5
+    },
+    {
+      "case": "smooth_structured_n16",
+      "verified": true,
+      "updates": 29,
+      "h_max": 0.08838834764831845,
+      "raw_coefficient_max_difference": 0.0,
+      "frozen_residual": {
+        "linear_absolute": 9.334425686929652e-14,
+        "linear_relative": 9.334425686929652e-14,
+        "primal_free_absolute": 7.789446735138962e-14,
+        "bubble_absolute": 4.022291175058883e-14,
+        "trace_free_absolute": 3.2058066330158634e-14,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "recalculated_residual": {
+        "linear_absolute": 5.6679418220407576e-05,
+        "linear_relative": 5.6679418220407576e-05,
+        "primal_free_absolute": 2.7120783509628414e-05,
+        "bubble_absolute": 2.1560417537606005e-05,
+        "trace_free_absolute": 4.485719504418247e-05,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "error_absolute_differences": {
+        "L2": 0.0,
+        "H1_broken": 0.0,
+        "energy_physical": 0.0
+      },
+      "recomputed_errors": null,
+      "historical_cap": true,
+      "effective_C_mu_mu_factor": 0.5
+    },
+    {
+      "case": "smooth_structured_n32",
+      "verified": true,
+      "updates": 24,
+      "h_max": 0.04419417382415922,
+      "raw_coefficient_max_difference": 0.0,
+      "frozen_residual": {
+        "linear_absolute": 1.2961528880671906e-14,
+        "linear_relative": 1.2961528880671906e-14,
+        "primal_free_absolute": 8.675893228937829e-15,
+        "bubble_absolute": 1.5465445040681808e-15,
+        "trace_free_absolute": 9.504646637382115e-15,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "recalculated_residual": {
+        "linear_absolute": 2.2847255152022628e-05,
+        "linear_relative": 2.2847255152022628e-05,
+        "primal_free_absolute": 8.733813295704872e-06,
+        "bubble_absolute": 8.862777818076905e-06,
+        "trace_free_absolute": 1.9161647701719114e-05,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "error_absolute_differences": {
+        "L2": 0.0,
+        "H1_broken": 0.0,
+        "energy_physical": 0.0
+      },
+      "recomputed_errors": null,
+      "historical_cap": true,
+      "effective_C_mu_mu_factor": 0.5
+    },
+    {
+      "case": "smooth_structured_n64",
+      "verified": true,
+      "updates": 24,
+      "h_max": 0.02209708691207961,
+      "raw_coefficient_max_difference": 0.0,
+      "frozen_residual": {
+        "linear_absolute": 3.5011022997567027e-15,
+        "linear_relative": 3.5011022997567027e-15,
+        "primal_free_absolute": 2.6477222722709956e-15,
+        "bubble_absolute": 5.404425051597872e-16,
+        "trace_free_absolute": 2.2260291958773586e-15,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "recalculated_residual": {
+        "linear_absolute": 5.372309761774113e-06,
+        "linear_relative": 5.372309761774113e-06,
+        "primal_free_absolute": 2.252406635154161e-06,
+        "bubble_absolute": 2.3055528687562786e-06,
+        "trace_free_absolute": 4.297999825004259e-06,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "error_absolute_differences": {
+        "L2": 0.0,
+        "H1_broken": 0.0,
+        "energy_physical": 0.0
+      },
+      "recomputed_errors": null,
+      "historical_cap": true,
+      "effective_C_mu_mu_factor": 0.5
+    },
+    {
+      "case": "smooth_unstructured_n8",
+      "verified": true,
+      "updates": 69,
+      "h_max": 0.19568076863552583,
+      "raw_coefficient_max_difference": 0.0,
+      "frozen_residual": {
+        "linear_absolute": 2.049593711477742e-15,
+        "linear_relative": 2.049593711477742e-15,
+        "primal_free_absolute": 1.14511705353715e-15,
+        "bubble_absolute": 3.933157375904611e-16,
+        "trace_free_absolute": 1.6537363896314227e-15,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "recalculated_residual": {
+        "linear_absolute": 5.882645363755646e-05,
+        "linear_relative": 5.882645363755646e-05,
+        "primal_free_absolute": 1.978258711856331e-05,
+        "bubble_absolute": 2.190402268970663e-05,
+        "trace_free_absolute": 5.088629171473246e-05,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "error_absolute_differences": {
+        "L2": 0.0,
+        "H1_broken": 0.0,
+        "energy_physical": 0.0
+      },
+      "recomputed_errors": null,
+      "historical_cap": true,
+      "effective_C_mu_mu_factor": 0.5
+    },
+    {
+      "case": "smooth_unstructured_n16",
+      "verified": true,
+      "updates": 84,
+      "h_max": 0.10275825859172384,
+      "raw_coefficient_max_difference": 0.0,
+      "frozen_residual": {
+        "linear_absolute": 1.7498529466110598e-13,
+        "linear_relative": 1.7498529466110598e-13,
+        "primal_free_absolute": 1.1851263858460256e-13,
+        "bubble_absolute": 6.463608355286807e-14,
+        "trace_free_absolute": 1.1134084850716792e-13,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "recalculated_residual": {
+        "linear_absolute": 5.174741178983929e-06,
+        "linear_relative": 5.174741178983929e-06,
+        "primal_free_absolute": 3.8020758840866627e-06,
+        "bubble_absolute": 1.881912717293507e-06,
+        "trace_free_absolute": 2.963202619735542e-06,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "error_absolute_differences": {
+        "L2": 0.0,
+        "H1_broken": 0.0,
+        "energy_physical": 0.0
+      },
+      "recomputed_errors": null,
+      "historical_cap": true,
+      "effective_C_mu_mu_factor": 0.5
+    },
+    {
+      "case": "smooth_unstructured_n32",
+      "verified": true,
+      "updates": 38,
+      "h_max": 0.05094079816107774,
+      "raw_coefficient_max_difference": 0.0,
+      "frozen_residual": {
+        "linear_absolute": 2.1019489064218505e-14,
+        "linear_relative": 2.1019489064218505e-14,
+        "primal_free_absolute": 1.490340720078157e-14,
+        "bubble_absolute": 6.34091176058936e-15,
+        "trace_free_absolute": 1.3397768932658634e-14,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "recalculated_residual": {
+        "linear_absolute": 8.113605403054097e-06,
+        "linear_relative": 8.113605403054097e-06,
+        "primal_free_absolute": 4.813539756049177e-06,
+        "bubble_absolute": 3.802834612908192e-06,
+        "trace_free_absolute": 5.310261439917066e-06,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "error_absolute_differences": {
+        "L2": 0.0,
+        "H1_broken": 0.0,
+        "energy_physical": 0.0
+      },
+      "recomputed_errors": null,
+      "historical_cap": true,
+      "effective_C_mu_mu_factor": 0.5
+    },
+    {
+      "case": "smooth_unstructured_n64",
+      "verified": true,
+      "updates": 22,
+      "h_max": 0.026570952229350648,
+      "raw_coefficient_max_difference": 0.0,
+      "frozen_residual": {
+        "linear_absolute": 4.705528863372008e-16,
+        "linear_relative": 4.705528863372008e-16,
+        "primal_free_absolute": 3.860089996767842e-16,
+        "bubble_absolute": 6.831961180066909e-17,
+        "trace_free_absolute": 2.6028734439500677e-16,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "recalculated_residual": {
+        "linear_absolute": 2.1017783418279718e-06,
+        "linear_relative": 2.1017783418279718e-06,
+        "primal_free_absolute": 1.2885504155412355e-06,
+        "bubble_absolute": 9.91284999885041e-07,
+        "trace_free_absolute": 1.3320901147402018e-06,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "error_absolute_differences": {
+        "L2": 0.0,
+        "H1_broken": 0.0,
+        "energy_physical": 0.0
+      },
+      "recomputed_errors": null,
+      "historical_cap": true,
+      "effective_C_mu_mu_factor": 0.5
+    },
+    {
+      "case": "sine_structured_n40",
+      "verified": true,
+      "updates": 41,
+      "h_max": 0.03535533905932741,
+      "raw_coefficient_max_difference": 0.0,
+      "frozen_residual": {
+        "linear_absolute": 7.25575015458358e-14,
+        "linear_relative": 7.25575015458358e-14,
+        "primal_free_absolute": 4.8342175105820855e-14,
+        "bubble_absolute": 3.18984467058829e-15,
+        "trace_free_absolute": 5.40134245127046e-14,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "recalculated_residual": {
+        "linear_absolute": 8.213994958228434e-06,
+        "linear_relative": 8.213994958228434e-06,
+        "primal_free_absolute": 3.905034583671145e-06,
+        "bubble_absolute": 2.9519373195443843e-06,
+        "trace_free_absolute": 6.595944521872177e-06,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "error_absolute_differences": {
+        "L2": 0.0,
+        "H1_broken": 0.0,
+        "energy_physical": 0.0
+      },
+      "recomputed_errors": null,
+      "historical_cap": true,
+      "effective_C_mu_mu_factor": 0.75
+    },
+    {
+      "case": "sine_unstructured_n40",
+      "verified": true,
+      "updates": 53,
+      "h_max": 0.04213330809623654,
+      "raw_coefficient_max_difference": 0.0,
+      "frozen_residual": {
+        "linear_absolute": 1.3412845532861415e-14,
+        "linear_relative": 1.3412845532861415e-14,
+        "primal_free_absolute": 8.678978170325689e-15,
+        "bubble_absolute": 1.923322328955225e-15,
+        "trace_free_absolute": 1.0043933214948855e-14,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "recalculated_residual": {
+        "linear_absolute": 6.467560886822291e-06,
+        "linear_relative": 6.467560886822291e-06,
+        "primal_free_absolute": 3.471108804022928e-06,
+        "bubble_absolute": 2.6509248309355627e-06,
+        "trace_free_absolute": 4.77004664926008e-06,
+        "primal_constraint_max": 0.0,
+        "trace_constraint_max": 0.0
+      },
+      "error_absolute_differences": {
+        "L2": 0.0,
+        "H1_broken": 0.0,
+        "energy_physical": 0.0
+      },
+      "recomputed_errors": null,
+      "historical_cap": true,
+      "effective_C_mu_mu_factor": 0.75
+    }
+  ],
+  "numerical_source_sha256": {
+    "benchmarks.py": "7c310ef1a184f69a39318e28ee38c105059474423aa9a44073bfa53e1f654d9f",
+    "error_general.py": "5313b1123eee45f9863e5c52678ad67b2f8765fd2a4d9f572e12c04feed63f29",
+    "hybrid_p1.py": "02e35ef76904b93a2ec322c6fbb925cce8c990b55881e86176fc93dd37ea1a78",
+    "layer_errors.py": "a204ab486fb2689c9e4388c6caac659086ccc4b35a12153661f49f08b83eb369",
+    "measure.py": "72097d20185ef45a45a4bd40c526f58ed8bc1615f9fb01cba30454ebd45b7581",
+    "problem_data.py": "be179243c9b9de45668b723d3793c020abf64b0f0b5c8fdfdf5313a329357e72",
+    "run.py": "73ac4cc5a59ad78a23fa20c27377c95cfca1a1a9c30174c7cdf2c55c9aaafdd6",
+    "verify.py": "74bd077878d2c96788b2250772d72b850b700f1ac17f09e0bbbb6be69963bc02"
+  },
+  "new_pde_solves": 0,
+  "comparison": "errors rounded to four significant digits; exact iteration counts",
+  "coefficient_check_rtol": 1e-12,
+  "coefficient_check_atol": 1e-14
+}
