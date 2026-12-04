@@ -1,0 +1,113 @@
+{
+  "title": "Continuous-trace hybrid two-scale method with residual-based artificial diffusion",
+  "parameters": {
+    "C_mu": 0.5,
+    "sigma": 36.0,
+    "tau_R": 1e-05,
+    "quadrature_order": 8,
+    "edge_quadrature_order": 3,
+    "relaxation": 1.0,
+    "tolerance_primal": 0.0001,
+    "max_updates": 100
+  },
+  "initial_xi": "0.5 sqrt(area) norm(b)",
+  "error_quadrature": {
+    "smooth": 16,
+    "sine": [
+      12,
+      16
+    ]
+  },
+  "cases": [
+    {
+      "id": "smooth_structured_n8",
+      "problem": "smooth",
+      "family": "structured",
+      "n": 8,
+      "mu_factor": 1.0,
+      "mesh": "dados/malhas/smooth_structured_n8.npz",
+      "mesh_sha256": "ca5ca1366d13564e47597203b473e665a7596fa62d9f1e41ef4fb42dca3020c6"
+    },
+    {
+      "id": "smooth_structured_n16",
+      "problem": "smooth",
+      "family": "structured",
+      "n": 16,
+      "mu_factor": 1.0,
+      "mesh": "dados/malhas/smooth_structured_n16.npz",
+      "mesh_sha256": "7466f3c44c349ac4d963f17a59976c4a56f80a33ca2b008bf8efe8c93646e993"
+    },
+    {
+      "id": "smooth_structured_n32",
+      "problem": "smooth",
+      "family": "structured",
+      "n": 32,
+      "mu_factor": 1.0,
+      "mesh": "dados/malhas/smooth_structured_n32.npz",
+      "mesh_sha256": "1cf11ddf13da1fb3dc569708cec2829115beab9ef6f8165d86e0747cefadc53b"
+    },
+    {
+      "id": "smooth_structured_n64",
+      "problem": "smooth",
+      "family": "structured",
+      "n": 64,
+      "mu_factor": 1.0,
+      "mesh": "dados/malhas/smooth_structured_n64.npz",
+      "mesh_sha256": "ca5dbcba02eed584959c26b76da92d79260fdba283b77ecd615c52cc3fe14e4a"
+    },
+    {
+      "id": "smooth_unstructured_n8",
+      "problem": "smooth",
+      "family": "unstructured",
+      "n": 8,
+      "mu_factor": 1.0,
+      "mesh": "dados/malhas/smooth_unstructured_n8.npz",
+      "mesh_sha256": "5446f587cc6bdff5e518481a2524e0c45a7df78cf47a980b1dd3eb5e04588554"
+    },
+    {
+      "id": "smooth_unstructured_n16",
+      "problem": "smooth",
+      "family": "unstructured",
+      "n": 16,
+      "mu_factor": 1.0,
+      "mesh": "dados/malhas/smooth_unstructured_n16.npz",
+      "mesh_sha256": "237e61898d84f8732620e27924a23db6d1121fe104191cf95dde518a84675a0a"
+    },
+    {
+      "id": "smooth_unstructured_n32",
+      "problem": "smooth",
+      "family": "unstructured",
+      "n": 32,
+      "mu_factor": 1.0,
+      "mesh": "dados/malhas/smooth_unstructured_n32.npz",
+      "mesh_sha256": "d66e04a9f841fb7bb7db93b840abbcb231f7a782fd2fe2347d815650e00dc1c8"
+    },
+    {
+      "id": "smooth_unstructured_n64",
+      "problem": "smooth",
+      "family": "unstructured",
+      "n": 64,
+      "mu_factor": 1.0,
+      "mesh": "dados/malhas/smooth_unstructured_n64.npz",
+      "mesh_sha256": "0a776ce5f73c4f665188fa69f2b35db17991b3c0c19041b88f395ef89d698af8"
+    },
+    {
+      "id": "sine_structured_n40",
+      "problem": "sine",
+      "family": "structured",
+      "n": 40,
+      "mu_factor": 1.5,
+      "mesh": "dados/malhas/sine_structured_n40.npz",
+      "mesh_sha256": "506372445e7c0c4c6f13e979676896220c8e208f2dba85c8445fa957f61f3367"
+    },
+    {
+      "id": "sine_unstructured_n40",
+      "problem": "sine",
+      "family": "unstructured",
+      "n": 40,
+      "mu_factor": 1.5,
+      "mesh": "dados/malhas/sine_unstructured_n40.npz",
+      "mesh_sha256": "91838cfc6e4ecb7e16b2c0a15e982879fe5e9d2439214e493d59741a898b07b6"
+    }
+  ]
+}
