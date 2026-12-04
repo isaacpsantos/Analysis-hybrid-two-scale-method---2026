@@ -1,0 +1,30 @@
+{
+  "parameter_differences": {
+    "relaxation": [
+      0.5,
+      1.0
+    ]
+  },
+  "mesh_sha256": "ca5ca1366d13564e47597203b473e665a7596fa62d9f1e41ef4fb42dca3020c6",
+  "initial_max_absolute_differences": {
+    "points": 0.0,
+    "triangles": 0.0,
+    "uh": 0.0,
+    "ub": 0.0,
+    "trace": 0.0,
+    "xi": 0.0,
+    "raw_xi": 0.0
+  },
+  "numerical_source_differences": [],
+  "reused_previous_run": false,
+  "libraries": {
+    "omega_0p5": {
+      "numpy_version": "2.1.3",
+      "scipy_version": "1.15.3"
+    },
+    "omega_1": {
+      "numpy_version": "2.2.4",
+      "scipy_version": "1.15.2"
+    }
+  }
+}
