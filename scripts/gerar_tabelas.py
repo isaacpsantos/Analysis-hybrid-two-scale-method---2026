@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Generate the three article tables from the ten summary.json files.
+
+This script only reads existing results. It does not solve the problems,
+recompute errors by quadrature, or modify the reference data.
+Rates use unrounded errors and the stored maximum element diameters.
+
+Usage:
+    python scripts/gerar_tabelas.py
+    python scripts/gerar_tabelas.py --data-dir dados/nova_execucao --out saidas/tabelas
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+
+ROOT = Path(__file__).resolve().parents[1]
+LEVELS = (8, 16, 32, 64)
+FAMILIES = ("structured", "unstructured")
+ERROR_KEYS = ("L2", "H1_broken", "energy_physical")
+SMOOTH_COLUMNS = (
+    "n", "h_max", "L2", "rate_L2", "H1_broken", "rate_H1_broken",
+    "energy_physical", "rate_energy_physical", "N_it",
+)
+LAYER_COLUMNS = (
+    "mesh", "n", "h_max", "N_it", "L2", "H1_broken",
+    "energy_physical", "uh_min", "uh_max",
+)
+DIAGNOSTIC_COLUMNS = (
+    "case", "N_it", "auxiliary_solves", "r_u", "r_xi", "r_fp",
+    "nonlinear_weak_residual", "linear_relative", "primal_tolerance_reached",
+    "termination_reason",
+)
+
+
+def finite_number(value: Any, name: str, *, positive: bool = False) -> float:
+    """Reject missing, nonnumeric, or nonfinite fields."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{name}: expected a number; received {value!r}.")
+    result = float(value)
+    if not math.isfinite(result) or (positive and result <= 0):
+        raise ValueError(f"{name}: invalid value {value!r}.")
+    return result
+
+
+def read_case(data_dir: Path, case: str) -> tuple[dict[str, Any], Path]:
+    path = data_dir / case / "summary.json"
+    if not path.is_file():
+        raise FileNotFoundError(f"Result file not found: {path}")
+    with path.open(encoding="utf-8") as stream:
+        summary = json.load(stream)
+    if not isinstance(summary, dict):
+        raise ValueError(f"{path}: the file must contain a JSON object.")
+    return summary, path
+
+
+def extract_row(summary: dict[str, Any], case: str, n: int) -> dict[str, Any]:
+    errors = summary.get("errors")
+    if not isinstance(errors, dict):
+        raise ValueError(f"{case}: missing or invalid 'errors' field.")
+    updates = summary.get("updates", summary.get("update"))
+    if isinstance(updates, bool) or not isinstance(updates, int) or updates < 0:
+        raise ValueError(f"{case}: invalid update count: {updates!r}.")
+    row = {
+        "n": n,
+        "h_max": finite_number(summary.get("h_max"), f"{case}.h_max", positive=True),
+        "N_it": updates,
+    }
+    for key in ERROR_KEYS:
+        row[key] = finite_number(errors.get(key), f"{case}.errors.{key}", positive=True)
+    return row
+
+
+def add_rates(rows: list[dict[str, Any]]) -> None:
+    """p = log(E_previous/E_current) / log(h_previous/h_current)."""
+    previous = None
+    for row in rows:
+        if previous is not None and previous["h_max"] <= row["h_max"]:
+            raise ValueError("Maximum element diameters must decrease under refinement.")
+        for key in ERROR_KEYS:
+            row[f"rate_{key}"] = (
+                None if previous is None else
+                math.log(previous[key] / row[key])
+                / math.log(previous["h_max"] / row["h_max"])
+            )
+        previous = row
+
+
+def csv_value(key: str, value: Any) -> Any:
+    if value is None:
+        return "--" if key.startswith("rate_") else ""
+    if isinstance(value, bool):
+        return str(value).lower()
+    if isinstance(value, float):
+        return f"{value:.2f}" if key.startswith("rate_") else f"{value:.3e}"
+    return value
+
+
+def write_csv(path: Path, columns: tuple[str, ...], rows: list[dict[str, Any]]) -> None:
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=columns)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({key: csv_value(key, row.get(key)) for key in columns})
+
+
+def latex_scientific(value: float) -> str:
+    """Use four significant digits, matching the article tables."""
+    if value == 0:
+        return "0"
+    mantissa, exponent = f"{value:.3e}".split("e")
+    return f"${mantissa}\\times10^{{{int(exponent)}}}$"
+
+
+def latex_rate(value: float | None) -> str:
+    return "--" if value is None else f"{value:.2f}"
+
+
+def latex_table(caption: str, label: str, alignment: str, header: str,
+                lines: list[str]) -> str:
+    return "\n".join((
+        r"\begin{table}[htbp]", r"\centering", f"\\caption{{{caption}}}",
+        f"\\label{{{label}}}", r"\setlength{\tabcolsep}{3pt}",
+        f"\\begin{{tabular}}{{{alignment}}}", r"\toprule", header + r"\\",
+        r"\midrule", *lines, r"\bottomrule", r"\end{tabular}",
+        r"\end{table}",
+    ))
+
+
+def write_latex(path: Path, smooth: dict[str, list[dict[str, Any]]],
+                layer: list[dict[str, Any]]) -> None:
+    tables = ["% Generated by scripts/gerar_tabelas.py; requires the booktabs package."]
+    header = (r"$n$ & $h_{\max}$ & $\|u-u_h\|_{\Omega}$ & Rate"
+              r" & Broken $H^1$ & Rate & Energy & Rate & $N_{\rm it}$")
+    for family in FAMILIES:
+        lines = []
+        for row in smooth[family]:
+            values = [str(row["n"]), latex_scientific(row["h_max"])]
+            for key in ERROR_KEYS:
+                values.extend((latex_scientific(row[key]), latex_rate(row[f"rate_{key}"])))
+            values.append(str(row["N_it"]))
+            lines.append(" & ".join(values) + r"\\")
+        caption = (f"Smooth solution on the {family} meshes. "
+                   r"$N_{\rm it}$ is the number of nonlinear iterations.")
+        tables.append(latex_table(caption, f"tab:convergence-{family}", "rrrrrrrrr", header, lines))
+    lines = []
+    for row in layer:
+        values = [row["mesh"].capitalize(), str(row["N_it"])]
+        values.extend(latex_scientific(row[key]) for key in (*ERROR_KEYS, "uh_min", "uh_max"))
+        lines.append(" & ".join(values) + r"\\")
+    caption = (r"Manufactured outflow layer on the two $40\times40$ meshes. "
+               "Both runs satisfy the primal stopping rule.")
+    header = (r"Mesh & $N_{\rm it}$ & $\|u-u_h\|_{\Omega}$ & Broken $H^1$"
+              r" & Energy & $\min u_h$ & $\max u_h$")
+    tables.append(latex_table(caption, "tab:layer-results", "lrrrrrr", header, lines))
+    path.write_text("\n\n".join(tables) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--data-dir", type=Path, default=ROOT / "dados" / "referencias",
+                        help="Directory containing the ten case folders with summary.json.")
+    parser.add_argument("--out", type=Path, default=ROOT / "saidas" / "tabelas",
+                        help="Output directory for CSV, JSON, and LaTeX files.")
+    args = parser.parse_args()
+    smooth: dict[str, list[dict[str, Any]]] = {}
+    layer: list[dict[str, Any]] = []
+    diagnostics: list[dict[str, Any]] = []
+    sources: dict[str, Any] = {}
+
+    for family in FAMILIES:
+        smooth[family] = []
+        for n in LEVELS:
+            case = f"smooth_{family}_n{n}"
+            summary, path = read_case(args.data_dir, case)
+            smooth[family].append(extract_row(summary, case, n))
+            sources[case] = {"file": str(path.relative_to(args.data_dir)), "summary": summary}
+    for family in FAMILIES:
+        case = f"sine_{family}_n40"
+        summary, path = read_case(args.data_dir, case)
+        row = extract_row(summary, case, 40)
+        row["mesh"] = family
+        for key in ("uh_min", "uh_max"):
+            row[key] = finite_number(summary.get(key), f"{case}.{key}")
+        layer.append(row)
+        sources[case] = {"file": str(path.relative_to(args.data_dir)), "summary": summary}
+    for rows in smooth.values():
+        add_rates(rows)
+    for case, source in sources.items():
+        summary = source["summary"]
+        row = {key: summary.get(key) for key in DIAGNOSTIC_COLUMNS}
+        row.update(case=case, N_it=summary.get("updates", summary.get("update")))
+        diagnostics.append(row)
+
+    # Complete all reads and validation before creating the outputs.
+    args.out.mkdir(parents=True, exist_ok=True)
+    for family in FAMILIES:
+        write_csv(args.out / f"smooth_{family}.csv", SMOOTH_COLUMNS, smooth[family])
+    write_csv(args.out / "outflow_layer.csv", LAYER_COLUMNS, layer)
+    write_csv(args.out / "diagnostics.csv", DIAGNOSTIC_COLUMNS, diagnostics)
+    output = {
+        "rate_formula": "log(E_previous/E_current) / log(h_max_previous/h_max_current)",
+        "format": {"significant_digits": 4, "rate_decimal_places": 2},
+        "smooth": smooth,
+        "layer": layer,
+        "diagnostics": diagnostics,
+        "sources": sources,
+    }
+    (args.out / "tabelas.json").write_text(
+        json.dumps(output, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    write_latex(args.out / "tabelas.tex", smooth, layer)
+    print(f"Tables generated from {len(sources)} results in: {args.out.resolve()}")
+
+
+if __name__ == "__main__":
+    main()
