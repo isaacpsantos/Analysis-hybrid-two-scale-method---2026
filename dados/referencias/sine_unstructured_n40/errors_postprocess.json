@@ -1,0 +1,29 @@
+{
+  "errors_order12": {
+    "L2": 0.06501357542528725,
+    "H1_broken": 49.77366602577506,
+    "H1_broken_semi": 49.77362356590491,
+    "energy_physical": 0.49683900730232394,
+    "energy_diffusion_squared": 0.2468442153462921,
+    "energy_reaction_squared": 0.0,
+    "energy_penalty_squared": 1.4693185810902217e-06,
+    "energy_upwind_squared": 3.3145122855328788e-06,
+    "error_quadrature_order": 12
+  },
+  "errors_order16": {
+    "L2": 0.06501357542528724,
+    "H1_broken": 49.77366602578063,
+    "H1_broken_semi": 49.77362356591048,
+    "energy_physical": 0.49683900730237995,
+    "energy_diffusion_squared": 0.24684421534634776,
+    "energy_reaction_squared": 0.0,
+    "energy_penalty_squared": 1.4693185810902217e-06,
+    "energy_upwind_squared": 3.3145122855328788e-06,
+    "error_quadrature_order": 16
+  },
+  "relative_difference_12_16": {
+    "L2": 2.1345984614801922e-16,
+    "H1_broken": 1.119197256933782e-13,
+    "energy_physical": 1.127342071961161e-13
+  }
+}

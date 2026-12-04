@@ -1,0 +1,48 @@
+{
+  "parameters": {
+    "C_mu": 0.75,
+    "sigma": 36.0,
+    "tau_R": 1e-05,
+    "quadrature_order": 8,
+    "edge_quadrature_order": 3,
+    "relaxation": 1.0,
+    "tolerance_primal": 0.0001,
+    "max_updates": 2000
+  },
+  "problem": "sine",
+  "epsilon": 0.0001,
+  "velocity": [
+    1.0,
+    0.0
+  ],
+  "reaction": 0.0,
+  "mu": "sqrt(area), sem fator de saída",
+  "zeta": "xi",
+  "initial_xi": "0.5 sqrt(area) norm(b)",
+  "primal_boundary": "restrição dos testes e incógnitas antes da condensação; sem overwrite",
+  "boundary_vertices": "todas as incidências locais, inclusive contato só no vértice",
+  "coefficient_argument": "primal recuperado do sistema restrito",
+  "source_and_residual_quadrature": "Duffy Gauss8, igual à referência",
+  "stop": "variação relativa máxima nodal do primal < tolerância OU máximo de atualizações",
+  "initial_solve_index": 0,
+  "other_indicators": "somente diagnósticos",
+  "physical_coefficients": "constantes; rho=c",
+  "elements": 3200,
+  "vertices": 1681,
+  "h_max": 0.04213330809623654,
+  "mesh_sha256": "91838cfc6e4ecb7e16b2c0a15e982879fe5e9d2439214e493d59741a898b07b6",
+  "C_E_max": 28.113213123174376,
+  "coercivity_alpha": 0.11630175582677338,
+  "numpy_version": "2.2.4",
+  "scipy_version": "1.15.2",
+  "source_sha256": {
+    "problem_data.py": "be179243c9b9de45668b723d3793c020abf64b0f0b5c8fdfdf5313a329357e72",
+    "verify.py": "74bd077878d2c96788b2250772d72b850b700f1ac17f09e0bbbb6be69963bc02",
+    "benchmarks.py": "7c310ef1a184f69a39318e28ee38c105059474423aa9a44073bfa53e1f654d9f",
+    "hybrid_p1.py": "02e35ef76904b93a2ec322c6fbb925cce8c990b55881e86176fc93dd37ea1a78",
+    "layer_errors.py": "a204ab486fb2689c9e4388c6caac659086ccc4b35a12153661f49f08b83eb369",
+    "error_general.py": "5313b1123eee45f9863e5c52678ad67b2f8765fd2a4d9f572e12c04feed63f29",
+    "measure.py": "72097d20185ef45a45a4bd40c526f58ed8bc1615f9fb01cba30454ebd45b7581",
+    "run.py": "73ac4cc5a59ad78a23fa20c27377c95cfca1a1a9c30174c7cdf2c55c9aaafdd6"
+  }
+}
