@@ -86,19 +86,6 @@ The initialization is the same in both problems: the layer scale factor $3/2$ is
 
 The stopping indicator is the relative maximum nodal change of the primal. Coefficient increments, fixed-point defects, and residuals evaluated with recomputed coefficients are recorded separately. The primal stopping criterion alone does not certify satisfaction of the complete nonlinear equation. A relative indicator is zero when both numerator and denominator vanish, and infinite when only the denominator vanishes.
 
-### Reference provenance and the final parameter notation
-
-The saved layer reference runs used the historical representation $C_\mu=0.75$ and $\mu_K=\sqrt{\lvert K\rvert}$. The final paper writes the same product as
-
-$$
-0.5\left(\tfrac32\sqrt{\lvert K\rvert}\right)
-=0.75\sqrt{\lvert K\rvert}.
-$$
-
-The coefficient law depends on $C_\mu\mu_K$, and the initialization was unchanged. The reference metadata retain their original values; the execution configuration uses the final paper's notation.
-
-The original reference metadata also retain a limit of 2000 updates. Every reported run met the primal tolerance before 100 updates, with a maximum of 84. The final limit of 100 therefore does not truncate any of these reference cases.
-
 ## The two problems
 
 Both problems are defined on $\Omega=(0,1)^2$ with homogeneous Dirichlet data and $\varepsilon=10^{-4}$.
